@@ -1,6 +1,6 @@
 {
   "name": "@arraylee/folotoy-debate-plugin",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "FoloToy multi-device debate & performance plugin for OpenClaw",
   "keywords": [
     "folotoy",
@@ -24,7 +24,7 @@
   "main": "./src/index.ts",
   "types": "./src/index.ts",
   "bin": {
-    "folotoy-openclaw-plugin": "./bin/folotoy.mjs"
+    "folotoy-debate-plugin": "bin/folotoy.mjs"
   },
   "files": [
     "src",
