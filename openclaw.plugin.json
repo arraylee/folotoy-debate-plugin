@@ -1,52 +1,49 @@
 {
-  "id": "folotoy-openclaw-plugin",
-  "name": "FoloToy",
-  "description": "Empower your FoloToy with OpenClaw AI capabilities.",
-  "version": "0.2.1",
+  "id": "folotoy-debate-plugin",
+  "name": "FoloToy Debate",
+  "description": "Multi-device FoloToy plugin with debate and performance features for OpenClaw.",
+  "version": "0.1.0",
   "channels": ["folotoy"],
   "configSchema": {
     "type": "object",
     "additionalProperties": false,
     "properties": {
-      "flow": {
-        "type": "string",
-        "enum": ["direct", "api"],
-        "description": "Authentication flow",
-        "default": "direct"
-      },
-      "toy_sn": {
-        "type": "string",
-        "description": "Toy serial number"
-      },
-      "toy_key": {
-        "type": "string",
-        "description": "Toy key (direct flow)"
-      },
-      "api_url": {
-        "type": "string",
-        "description": "FoloToy API base URL (api flow)"
-      },
-      "api_key": {
-        "type": "string",
-        "description": "FoloToy API key (api flow)"
-      },
-      "mqtt_host": {
-        "type": "string",
-        "description": "MQTT broker host"
-      },
-      "mqtt_port": {
-        "type": "number",
-        "description": "MQTT broker port"
-      }
+      "mqtt_host": { "type": "string", "description": "MQTT broker host" },
+      "mqtt_port": { "type": "number", "description": "MQTT broker port" },
+      "device_a_sn":   { "type": "string", "description": "Device A serial number" },
+      "device_a_key":  { "type": "string", "description": "Device A key" },
+      "device_a_name": { "type": "string", "description": "Device A display name" },
+      "device_a_soul": { "type": "string", "description": "Device A persona (soul)" },
+      "device_b_sn":   { "type": "string", "description": "Device B serial number" },
+      "device_b_key":  { "type": "string", "description": "Device B key" },
+      "device_b_name": { "type": "string", "description": "Device B display name" },
+      "device_b_soul": { "type": "string", "description": "Device B persona (soul)" },
+      "summary_enabled":   { "type": "boolean", "description": "Enable reply summarization" },
+      "summary_max_chars": { "type": "number",  "description": "Max chars before summarizing" },
+      "flow":    { "type": "string", "enum": ["direct", "api"], "description": "Auth flow (legacy)" },
+      "toy_sn":  { "type": "string", "description": "Toy SN (legacy single-device)" },
+      "toy_key": { "type": "string", "description": "Toy key (legacy single-device)" },
+      "api_url": { "type": "string", "description": "FoloToy API URL (legacy api flow)" },
+      "api_key": { "type": "string", "description": "FoloToy API key (legacy api flow)" }
     }
   },
   "uiHints": {
-    "flow": { "label": "Auth Flow" },
-    "toy_sn": { "label": "Toy SN" },
-    "toy_key": { "label": "Toy Key", "sensitive": true },
-    "api_url": { "label": "API URL", "placeholder": "https://api.folotoy.cn" },
-    "api_key": { "label": "API Key", "sensitive": true },
-    "mqtt_host": { "label": "MQTT Host", "placeholder": "198.19.249.25" },
-    "mqtt_port": { "label": "MQTT Port", "placeholder": "1883" }
+    "mqtt_host":       { "label": "MQTT Host", "placeholder": "f.folotoy.cn" },
+    "mqtt_port":       { "label": "MQTT Port" },
+    "device_a_sn":     { "label": "Device A — SN" },
+    "device_a_key":    { "label": "Device A — Key", "sensitive": true },
+    "device_a_name":   { "label": "Device A — Name" },
+    "device_a_soul":   { "label": "Device A — Persona" },
+    "device_b_sn":     { "label": "Device B — SN" },
+    "device_b_key":    { "label": "Device B — Key", "sensitive": true },
+    "device_b_name":   { "label": "Device B — Name" },
+    "device_b_soul":   { "label": "Device B — Persona" },
+    "summary_enabled": { "label": "Enable Summary" },
+    "summary_max_chars": { "label": "Summary Max Characters" },
+    "flow":    { "label": "Auth Flow (Legacy)" },
+    "toy_sn":  { "label": "Toy SN (Legacy)" },
+    "toy_key": { "label": "Toy Key (Legacy)", "sensitive": true },
+    "api_url": { "label": "API URL (Legacy)", "placeholder": "https://api.folotoy.cn" },
+    "api_key": { "label": "API Key (Legacy)", "sensitive": true }
   }
 }

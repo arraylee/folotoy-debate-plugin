@@ -1,7 +1,7 @@
 /**
  * Soothing acknowledgment replies for FoloToy.
  *
- * 12 intent categories, 5 candidates each — one is chosen at random.
+ * Intent categories, 5 candidates each — one is chosen at random.
  * Principles: convey "I heard you + I'm working on it", no time promises.
  */
 
@@ -130,6 +130,50 @@ const INTENT_RULES: Array<{ pattern: RegExp; candidates: string[] }> = [
       '稍等，我帮你看看',
       '我去查一下，等我一秒',
       '让我来查查看',
+    ],
+  },
+  {
+    // 13. 辩论类
+    pattern: /辩论|辩题|正方|反方/,
+    candidates: [
+      '好的，我去准备辩题，稍等一下哦～',
+      '让我想想怎么辩，给我一点时间～',
+      '收到，准备辩论脚本中，马上好～',
+      '嗯，这个辩题不错，我来准备一下～',
+      '好嘞，辩论的事交给我，等我一下～',
+    ],
+  },
+  {
+    // 14. 漫才/脱口秀/小剧场类（为未来技能预留）
+    pattern: /漫才|脱口秀|小剧场|相声|表演/,
+    candidates: [
+      '哈哈，好嘞，我们来准备个节目～',
+      '让我想想怎么表演，给我一下～',
+      '好的，准备开始创作，稍等哦～',
+      '收到！我们来设计个好玩的段子～',
+      '马上准备，绝对逗你开心～',
+    ],
+  },
+  {
+    // 15. 换辩题/重来类
+    pattern: /换.*辩题|换.*话题|重新/,
+    candidates: [
+      '好嘞，换一个！重新准备中～',
+      '明白了，马上换，给我一下～',
+      '好的，重来！稍等～',
+      '换就换，我来重新想想～',
+      '没问题，换个，马上好～',
+    ],
+  },
+  {
+    // 16. 停止/退出类
+    pattern: /退出|结束|停一下|算了|不要了/,
+    candidates: [
+      '好的，停下来了～',
+      '好嘞，先暂停～',
+      '明白了，结束！',
+      '好～',
+      '嗯，停了～',
     ],
   },
 ]
